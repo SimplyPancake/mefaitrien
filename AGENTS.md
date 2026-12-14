@@ -89,7 +89,7 @@ Caches have **no TTL** and are read-through in `get*PointTotals`. Base points ar
 
 ## Env, operations, extras
 - `.env` (see `.env.example`): `DATABASE_URL="mysql://USER:PASSWORD@HOST:3306/DB"` (must be `mysql:`; the adapter parses it), `NUXT_JWT_SECRET`, `FILE_STORAGE_MOUNT` (default `/media/storage`, avatars under `profile-images/`), `NUXT_DEVICE_ID`, `NUXT_DEVICE_PUBKEY` (base64 raw Ed25519 public key), `NUXT_BASE_URL`/`BASE_URL`, runtime `NUXT_REDIS_URI` (host only, port 6379).
-- Device speaker: `/ws/device` upgrade requires `x-device-id`, `x-timestamp` (±120 s, strictly increasing) and `x-signature` (Ed25519 over `"<ts>\n<id>\nws"`); state/logs/replies live in the in-memory `deviceHub` (single instance only). `executeCommand` uses 10 s / 30 s timeouts; `/api/device/command` is ADMIN, `/api/device/preset` is AUTHENTICATED but pinned to `set_preset`.
+- Device speaker: `/ws/device` upgrade requires `x-device-id`, `x-timestamp` (±120 s, strictly increasing) and `x-signature` (Ed25519 over `"<ts>\n<id>\nws"`); state/logs/replies live in the in-memory `deviceHub` (single instance only). `executeCommand` uses 10 s / 30 s timeouts; `/api/device/command` is ADMIN, `/api/device/preset` is AUTHENTICATED but pinned to `set_preset`, and `/api/device/eq` (GET/POST) is ADMIN for reading and saving the device equalizer.
 - Calendar: `GET /api/calendar/{userId}/{hex64}.ics`, public by token (32 random bytes, regenerating revokes the old link), active users only, `no-store`.
 - Formatting: Prettier (print width 100, double quotes, semicolons, 2 spaces, import + Tailwind class sorting). Some files are tab-indented — match the file you edit rather than reformatting whole files.
 
