@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { DeviceDebugpanel } from '#components'
+import { DeviceDebugpanel, DeviceEqualizer } from '#components'
 import { Role } from '~/generated/prisma/enums'
 import type { DeviceStatus } from '~~/types/device'
 
@@ -150,6 +150,8 @@ function getRouteTitle(route: RouteOption): string {
         </div>
       </div>
     </section>
+
+    <DeviceEqualizer v-if="isAdmin" :online="data?.online ?? false" />
 
     <DeviceDebugpanel v-if="isAdmin" :online="data?.online ?? false" :state="data?.state ?? null" />
   </div>
