@@ -5,7 +5,10 @@ import type { DeviceStatus } from '~~/types/device'
 
 const { $api } = useNuxtApp()
 const sessionStore = useSessionStore()
-const isAdmin = computed(() => sessionStore!.sessionData!.roles.includes(Role.ADMIN))
+const canManageAudio = computed(() => {
+  const roles = sessionStore.sessionData?.roles ?? []
+  return roles.includes(Role.ADMIN) || roles.includes(Role.AUDIO)
+})
 
 const { data, refresh } = await useAPI<DeviceStatus>('/api/device/state')
 
@@ -151,8 +154,8 @@ function getRouteTitle(route: RouteOption): string {
       </div>
     </section>
 
-    <DeviceEqualizer v-if="isAdmin" :online="data?.online ?? false" />
+    <DeviceEqualizer v-if="canManageAudio" :online="data?.online ?? false" />
 
-    <DeviceDebugpanel v-if="isAdmin" :online="data?.online ?? false" :state="data?.state ?? null" />
+    <DeviceDebugpanel v-if="canManageAudio" :online="data?.online ?? false" :state="data?.state ?? null" />
   </div>
 </template>

@@ -1291,7 +1291,8 @@ watch(
       </div>
       <p class="text-xs text-muted-foreground">
         Opslaan herstart CamillaDSP kort; het geluid valt daarbij even weg. De equalizer geldt per
-        uitgang: woonkamer (A) en keuken (B). Alleen beheerders kunnen de equalizer aanpassen.
+        uitgang: woonkamer (A) en keuken (B). Alleen beheerders en audiobeheerders kunnen de
+        equalizer aanpassen.
       </p>
     </form>
   </section>

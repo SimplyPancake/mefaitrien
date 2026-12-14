@@ -12,6 +12,6 @@ export default defineEventHandler(async (event) => {
     route: "/api/device/eq",
     method: "GET",
     allowType: AllowType.ROLE,
-    role: ["ADMIN"],
+    role: ["ADMIN", "AUDIO"],
   });
 });

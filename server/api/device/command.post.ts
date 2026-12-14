@@ -12,6 +12,6 @@ export default defineEventHandler(async (event) => {
     route: "/api/device/command",
     method: "POST",
     allowType: AllowType.ROLE,
-    role: ["ADMIN"],
+    role: ["ADMIN", "AUDIO"],
   });
 });

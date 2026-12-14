@@ -15,8 +15,8 @@ const { default: postEq } = await import("~/server/api/device/eq.post");
 
 const call = (handler: any, body?: unknown) => handler({ body });
 
-const room = (enabled = false, bands: unknown[] = []) => ({ enabled, bands });
-const bothRooms = (woonkamer = room(), keuken = room()) => ({ woonkamer, keuken });
+const room = (enabled: unknown = false, bands: unknown = []) => ({ enabled, bands });
+const bothRooms = (woonkamer: unknown = room(), keuken: unknown = room()) => ({ woonkamer, keuken });
 
 describe("EQ device protocol", () => {
 	it("accepts get_eq", () => {
