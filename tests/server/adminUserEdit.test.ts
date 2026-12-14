@@ -120,6 +120,12 @@ describe("editing a housemate (admin/user)", () => {
 		expect(updateData().roles).toEqual({ deleteMany: {}, create: [{ role: "FEUT" }] });
 	});
 
+	it("accepts the AUDIO role", async () => {
+		given({ isActive: true, cookingGroupId: 1 });
+		await edit({ roles: ["AUDIO"] });
+		expect(updateData().roles).toEqual({ deleteMany: {}, create: [{ role: "AUDIO" }] });
+	});
+
 	it("rejects a role that is not in the enum", async () => {
 		given({ isActive: true, cookingGroupId: 1 });
 		await expect(edit({ roles: ["SOUND"] })).rejects.toMatchObject({ statusCode: 400 });

@@ -4,6 +4,7 @@ export const roleTranslations: Record<Role, string> = {
   ADMIN: "Beheerder",
   USER: "Gebruiker",
   COOKING: "Kookbeheer",
+  AUDIO: "Audiobeheer",
   FEUT: "Feut",
 };
 
